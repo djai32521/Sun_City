@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>해의 도시 — 벽과 창으로 계절의 햇빛을 고르는 3D 건축 퍼즐</title>
+<meta name="description" content="동지 정오에 베개까지 들어오는 햇빛, 생일 아침에 드는 빛. 벽과 창, 처마를 놓고 해를 끌어 하루와 한 해를 돌려 보는 무료 3D 건축 퍼즐입니다. 해의 자리는 위도와 날짜로 실제 계산합니다. 설치와 API 키 없이 PC와 휴대폰에서 됩니다.">
+<link rel="canonical" href="https://djai32521.github.io/Sun_City/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="해의 도시 — 이 창에는 어느 계절의 해가 들까요">
+<meta property="og:description" content="벽 하나, 창 하나로 계절의 빛을 고릅니다. 해를 손으로 끌어 보는 건축 퍼즐, 설치 없이 바로.">
+<meta property="og:url" content="https://djai32521.github.io/Sun_City/">
+<meta property="og:image" content="https://djai32521.github.io/Sun_City/og.png">
+<meta name="theme-color" content="#f6dfb4">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path fill='%23d8965c' d='M0 0h32v32H0z'/><path fill='%231d2c55' d='M8 32V16a8 8 0 0116 0v16z'/><circle cx='16' cy='17' r='4.500' fill='%23ffb52e'/></svg>">
+<link rel="preload" href="font/Diphylleia.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js">
+</head>
+<body data-mode="city">
+<div id="live" class="vh" role="status" aria-live="polite"></div>
+<main id="stage">
+  <canvas id="cv" tabindex="0" aria-label="3D city"></canvas>
+  <div id="pins"></div>
+  <div id="compass" aria-hidden="true"></div>
+  <section id="cover"><h1 data-i="app">해의 도시</h1><p data-i="tag"></p><div class="go"><button id="bStart" class="sun"></button><button id="bYear" class="sun" hidden data-i="year"></button><button id="bFree" data-i="free"></button></div></section>
+  <nav id="ports"></nav>
+  <header id="bar"><button id="bCity"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12 3L5 10l7 7" fill="none" stroke="currentColor" stroke-width="2.600"/></svg><span data-i="city"></span></button><span class="gap"></span><button id="bUndo" data-i="undo"></button><button id="bHint" data-i="hint"></button></header>
+  <button id="bOpt" data-i="opts"></button>
+  <section id="brief"><h2 id="jT"></h2><p id="jA"></p><div id="conds"></div><div id="freeBox" hidden></div><p id="msg"></p><button id="bDone" class="sun"></button></section>
+  <section id="place"><p id="pNote"></p><button id="bPut" class="sun"></button><button id="bTurn" data-i="turn"></button><button id="bUp" data-i="up"></button><button id="bDown" data-i="down"></button><button id="bView" data-i="rot"></button></section>
+  <section id="dial"><div id="when"><b id="wD"></b><span id="wH"></span><i id="wA"></i></div><svg id="arc" viewBox="0 0 480 116" role="slider" tabindex="0" aria-label="hour"></svg><svg id="yr" viewBox="0 0 480 44" role="slider" tabindex="0" aria-label="date"></svg></section>
+  <div id="tray" role="toolbar"></div>
+  <section id="fin" hidden><h2 id="fT"></h2><p id="fY"></p><small id="fU"></small><div class="go"><button id="fNext" class="sun"></button><button id="fCity" data-i="toCity"></button></div></section>
+  <section id="yearBox" hidden><p id="yC"></p><form id="yF" hidden><h2 data-i="yrEnd"></h2><p data-i="yrEndD"></p><input id="yIn" type="date" aria-label="date"><div class="go"><button class="sun" data-i="yrGo"></button><button type="button" id="yBack" data-i="toCity"></button></div></form></section>
+</main>
+<section class="how"><div><h2 data-i="howT"></h2><ol><li data-i="how1"></li><li data-i="how2"></li><li data-i="how3"></li></ol></div><div><h2 data-i="keysT"></h2><p data-i="keysM"></p><p data-i="keysF"></p><p data-i="keysK"></p></div><div><h2 data-i="sunT"></h2><p data-i="sunD"></p></div></section>
+<aside id="ad-slot" hidden></aside>
+<footer><span data-i="foot"></span> <a href="https://github.com/djai32521/Sun_City" target="_blank" rel="noopener">GitHub</a></footer>
+<dialog id="dOpt"><h2 data-i="opts"></h2><div class="opts"><button id="oSnd"></button><button id="oCalm"></button><button id="oLang" data-i="langB"></button><button id="oKey" data-i="key"></button><button id="oFresh" data-i="fresh"></button></div><form method="dialog"><button class="sun" data-i="close"></button></form></dialog>
+<dialog id="dKey"><form method="dialog"><h2 data-i="keyT"></h2><p data-i="keyD"></p><label>API Key<input id="kIn" type="password" autocomplete="off"></label><label><span data-i="model"></span><select id="kSel"><option value="gemini-4-neon" data-i="mNeon"></option><option value="gemini-4-carbon" data-i="mCarbon"></option><option value="gemini-helium" data-i="mHelium"></option><option value="custom" data-i="mCustom"></option></select></label><input id="kMod" placeholder="gemini-…" aria-label="model" hidden><div class="go"><button id="kOk" value="ok" class="sun" data-i="save"></button><button value="no" data-i="close"></button></div></form></dialog>
+<noscript>이 게임은 자바스크립트가 필요합니다. JavaScript is required.</noscript>
+<script type="module" src="app.js"></script>
+</body>
+</html>
